@@ -7,6 +7,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="relative overflow-hidden bg-ink">
+      <div className="julie-margin z-10" data-julie-slot="fim" />
       <div className="relative h-[180px] sm:h-[260px]" aria-hidden>
         <div className="absolute inset-0 animate-tide motion-reduce:animate-none">
           <GreatWave id="gw-footer" className="h-full w-[115%]" />

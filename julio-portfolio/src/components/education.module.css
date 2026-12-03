@@ -1,0 +1,38 @@
+.lane { position:relative; height:94px; overflow:hidden; margin-top:-12px; }
+.web { position:absolute; inset:0; width:100%; height:100%; fill:none; stroke:#9abcef50; stroke-width:1; pointer-events:none; }
+.route {position:absolute; left:5%; top:0; width:90%; height:100%; pointer-events:none; }
+.drop {position:absolute; left:0; bottom:5px; width:58px; transform-origin:50% -15px; }
+.drop::before {content:""; position:absolute; bottom:90%; left:50%; width:1px; height:56px; background:#bfd8f7; opacity:.55; }
+.actor {display:block; position:relative; width:100%; pointer-events:auto; border-radius:35%; background:#101e38; }
+.actor svg {display:block; width:100%; }
+.actor::after {content:""; position:absolute; inset:-6px; border-radius:42%; border:2px dashed #ff9cae; opacity:0; pointer-events:none; }
+.actor:is(:hover,:focus-visible,:active)::after,
+:global(#certificados):has(li:is(:hover,:focus-within)) .actor::after {opacity:1;}
+.actor:focus-visible {outline:2px solid white; outline-offset:7px;}
+.card {border-color:#233f71; box-shadow:inset 0 2px #e5527040;}
+.card:is(:hover,:focus-within) {border-color:#ef7a94;}
+@media (prefers-reduced-motion:no-preference) {
+  .route {animation: patrol 15s ease-in-out infinite; }
+  .drop {animation: descent 1s cubic-bezier(.18,.8,.3,1) both; }
+  .drop::before {animation: webShot 15s linear infinite;}
+  .lane[data-active="false"] :is(.route,.drop,.drop::before) {animation-play-state:paused;}
+  .lane:has(.actor:is(:hover,:focus-visible)) :is(.route,.drop::before) {animation-play-state:paused;}
+}
+@keyframes descent {
+  from { transform:translateY(-100px) rotate(-18deg); opacity:0; }
+  75% { transform:translateY(3px) rotate(5deg); }
+  to { transform:none; opacity:1; }
+}
+@keyframes patrol {
+  0%,15%,100% { transform:translate(0,0); }
+  22% { transform:translate(18%,-16px) rotate(2deg); }
+  38% { transform:translate(55%,-25px) rotate(-2deg); }
+  47%,64% { transform:translate(calc(100% - 58px),0); }
+  72% { transform:translate(69%,-18px) rotate(-2deg); }
+  87% { transform:translate(24%,-24px) rotate(2deg); }
+  95% { transform:translate(0,2px); }
+}
+@keyframes webShot {
+  0%,15%,47%,64%,100% { transform:scaleY(.25); }
+  23%,38%,72%,87% { transform:scaleY(1); }
+}

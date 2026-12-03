@@ -1,0 +1,66 @@
+.scene { display:flex; align-items:center; gap:6px; height:100%; max-width:100%; pointer-events:auto; }
+.actor { flex:none; height:100%; aspect-ratio:.68; max-width:45%; background:none; border-radius:12px; position:relative; }
+.scene[data-mode="mini"] .actor { height:min(100%,84px); }
+.rig { position:absolute; inset:0; display:grid; place-items:center; }
+.body,.ghost { grid-area:1 / 1; display:block; position:relative; max-width:100%; }
+.body img,.body canvas,.ghost img { position:absolute; inset:0; width:100%; height:100%; object-fit:fill; pointer-events:none; }
+.arm { transform-origin:43% 30%; transition:rotate .22s ease; }
+.ghost { animation:leave .28s ease-out forwards; }
+.body[data-enter="true"] { animation:enter .27s ease-out; }
+.bubbleSpace { flex:1; min-width:0; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:2px; }
+.bubble { display:grid; max-width:100%; gap:2px; font-size:clamp(.74rem,1vw,.875rem); line-height:1.28; color:#e8f4ff; overflow-wrap:anywhere; transition:opacity .18s ease; }
+.bubble[data-speaking="true"] { padding:7px 10px; border:1px solid #285071; border-radius:10px 12px 12px 3px; background:#09182b; animation:enter .18s ease; }
+.bubble b { color:#8bd8ea; font-size:.68rem; font-weight:650; }
+.settings,.restore { display:inline-flex; align-items:center; gap:5px; min-height:28px; padding:3px 6px; border-radius:6px; color:#adc1d5; font-size:.75rem; }
+.settings:hover,.restore:hover {color:#ecfbff;background:#142944;}
+.dialog { position:fixed; inset:0; margin:auto; width:min(290px,90vw); background:#08172b; color:#eaf6ff; border:1px solid #315575; border-radius:14px; padding:18px; }
+.dialog::backdrop {background:#02081299;}
+.dialogTitle,.actions {display:flex; align-items:center; justify-content:space-between;}
+.dialogTitle button,.actions button {padding:8px; border-radius:7px;}
+.dialog label {display:flex; align-items:center; gap:10px; min-height:40px;}
+.dialog input {accent-color:#208bca;}
+.actions {margin-top:10px; gap:10px;}
+.actions button {background:#143054;flex:1;}
+@keyframes enter {from{opacity:0;}to{opacity:1;}}
+@keyframes leave {from{opacity:1;}to{opacity:0;}}
+@keyframes hoverBody {0%,100%{transform:translateY(3px) rotate(-1.5deg);}50%{transform:translateY(-5px) rotate(1.5deg);}}
+@keyframes tumble {0%,100%{transform:rotate(0);}23%{transform:rotate(-14deg) translateY(2px);}52%{transform:rotate(9deg) translateY(-4px);}76%{transform:rotate(-3deg);}}
+@keyframes salute {0%,100%{transform:rotate(-2deg);}45%{transform:translateY(-6px) rotate(3deg);}}
+@media(prefers-reduced-motion:no-preference){
+ .rig[data-moving="true"] {animation:hoverBody 4.2s ease-in-out infinite;}
+ .rig[data-moving="true"]:is([data-pose="sleeping"],[data-pose="bored"]) {animation-duration:6.5s;}
+ .rig[data-moving="true"]:is([data-pose="clumsy"],[data-pose="surprised"]) {animation:tumble .86s ease-out;}
+ .rig[data-moving="true"]:is([data-pose="celebrating"],[data-pose="goodbye"],[data-pose="wakingUp"]) {animation:salute 1.1s ease-in-out 2;}
+}
+
+/* Lado: espelha só a personagem, não o balão */
+.scene[data-facing="left"] .actor { scale:-1 1; }
+.scene[data-facing="left"] { flex-direction:row-reverse; }
+.scene[data-facing="left"] .bubbleSpace { align-items:flex-end; }
+
+/* Teletransporte: falha de sinal na chegada */
+@media(prefers-reduced-motion:no-preference){
+ .scene[data-glitch] .actor { animation:glitchIn .55s steps(1,end); }
+ .scene[data-glitch] .actor::before,.scene[data-glitch] .actor::after {
+  content:""; position:absolute; inset:-6px -10px; pointer-events:none; z-index:2;
+  animation:glitchBars .55s steps(1,end) forwards;
+ }
+ .scene[data-glitch] .actor::before { background:repeating-linear-gradient(0deg,transparent 0 5px,rgb(50 184 220 / .55) 5px 7px); mix-blend-mode:screen; }
+ .scene[data-glitch] .actor::after { background:linear-gradient(90deg,rgb(22 117 209 / .5),transparent 40%,rgb(232 244 255 / .35) 70%,transparent); mix-blend-mode:screen; animation-delay:.06s; }
+}
+@keyframes glitchIn {
+ 0% { opacity:0; clip-path:inset(42% 0 40% 0); transform:translateX(-9px) skewX(14deg); filter:hue-rotate(40deg) saturate(3); }
+ 12% { opacity:1; clip-path:inset(8% 0 62% 0); transform:translateX(7px); }
+ 24% { clip-path:inset(60% 0 6% 0); transform:translateX(-5px) skewX(-8deg); filter:none; }
+ 36% { clip-path:inset(0 0 0 0); transform:translateX(3px); opacity:.6; }
+ 48% { clip-path:inset(30% 0 30% 0); transform:translateX(-2px); opacity:1; }
+ 62% { clip-path:inset(0 0 0 0); transform:none; }
+ 100% { clip-path:inset(0 0 0 0); transform:none; }
+}
+@keyframes glitchBars {
+ 0% { opacity:1; transform:translateX(6px); }
+ 25% { opacity:.8; transform:translateX(-8px) scaleY(.6); }
+ 50% { opacity:.5; transform:translateX(4px); }
+ 75% { opacity:.3; transform:translateX(-2px) scaleY(1.2); }
+ 100% { opacity:0; transform:none; }
+}

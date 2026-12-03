@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
 
 const links = [
-  { href: "#inicio", label: "Início" },
   { href: "#sobre", label: "Sobre mim" },
   { href: "#projetos", label: "Projetos" },
   { href: "#experiencia", label: "Experiência" },
@@ -16,7 +15,7 @@ const links = [
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("#inicio");
+  const [active, setActive] = useState("");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);

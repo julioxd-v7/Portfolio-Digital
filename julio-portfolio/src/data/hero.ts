@@ -34,13 +34,12 @@ export const hero = {
 };
 
 export type Skill = { name: string; icon: Icon };
-export type SkillGroup = { title: string; jp: string; items: Skill[] };
+export type SkillGroup = { title: string; items: Skill[] };
 
 // Sem níveis ou porcentagens: só o que você usa, agrupado por área.
 export const skillGroups: SkillGroup[] = [
   {
     title: "Frontend",
-    jp: "表",
     items: [
       { name: "HTML", icon: SiHtml5 },
       { name: "CSS", icon: SiCss },
@@ -53,7 +52,6 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "Backend",
-    jp: "裏",
     items: [
       { name: "Java", icon: SiOpenjdk },
       { name: "Spring Boot", icon: SiSpringboot },
@@ -64,7 +62,6 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "Banco de dados e integrações",
-    jp: "蔵",
     items: [
       { name: "SQL", icon: Database },
       { name: "PostgreSQL", icon: SiPostgresql },
@@ -76,7 +73,6 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "Mobile",
-    jp: "携",
     items: [
       { name: "React Native", icon: SiReact },
       { name: "Expo", icon: SiExpo },
@@ -86,7 +82,6 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "Automação e dados",
-    jp: "流",
     items: [
       { name: "Python", icon: SiPython },
       { name: "Pandas", icon: SiPandas },
@@ -98,7 +93,6 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "Cloud e infraestrutura",
-    jp: "雲",
     items: [
       { name: "AWS Glue", icon: Cloud },
       { name: "Git", icon: SiGit },

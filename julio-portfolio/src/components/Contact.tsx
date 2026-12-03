@@ -14,6 +14,7 @@ const channels = [
 export default function Contact() {
   return (
     <section id="contato" className="section overflow-hidden">
+      <div className="julie-margin" data-julie-slot="contato" />
       <svg className="pointer-events-none absolute -left-[260px] top-10 h-[640px] w-[640px]" viewBox="0 0 640 640" fill="none" aria-hidden>
         <circle cx="320" cy="320" r="318" stroke="#1675D1" strokeOpacity=".22" />
         <circle cx="320" cy="320" r="220" stroke="#1675D1" strokeOpacity=".08" />

@@ -9,12 +9,13 @@ import Waves from "./Waves";
 export default function Projects() {
   return (
     <section id="projetos" className="relative overflow-hidden bg-[linear-gradient(180deg,#050810,#061640_55%,#050810)] py-24 sm:py-28">
+      <div className="julie-margin" data-julie-slot="projetos" />
       {/* Ondas japonesas nas extremidades da seção */}
       <Waves id="seigaiha-top" className="pointer-events-none absolute left-0 top-0 h-24 w-[240px] opacity-70 [mask-image:linear-gradient(135deg,#000_20%,transparent_75%)]" />
       <Waves id="seigaiha-bottom" className="pointer-events-none absolute bottom-0 right-0 h-24 w-[240px] opacity-70 [mask-image:linear-gradient(315deg,#000_20%,transparent_75%)]" />
 
       <div className="container-site relative max-w-[960px]">
-        <SectionHeading jp="作品"
+        <SectionHeading
           index="Projetos"
           title="Uma seleção do meu GitHub."
           intro="Um resumo de projetos práticos. Cada item abre o repositório com o código e os detalhes."
@@ -28,7 +29,7 @@ export default function Projects() {
                 href={p.repo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 rounded-lg px-3 py-5 transition-colors duration-300 hover:bg-[#0A1D4A]/60 sm:gap-x-5 sm:px-4"
+                className="project-link group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 rounded-lg px-3 py-5 transition-colors duration-300 hover:bg-[#0A1D4A]/60 sm:gap-x-5 sm:px-4"
               >
                 <span className="grid h-9 w-9 place-items-center rounded-md border border-[#1675D1]/25 text-[#32B8DC]" aria-hidden>
                   <BookMarked size={16} />
@@ -42,7 +43,7 @@ export default function Projects() {
                   <span className="mt-1 line-clamp-2 text-[14.5px] sm:line-clamp-1 text-mute">{p.summary}</span>
                 </span>
 
-                <span className="grid h-9 w-9 place-items-center rounded-full text-mute transition-colors duration-300 group-hover:bg-[#1675D1]/15 group-hover:text-[#E8F4FF]">
+                <span className="project-arrow grid h-9 w-9 place-items-center rounded-full">
                   <ArrowUpRight size={18} aria-hidden />
                   <span className="sr-only">Abrir {p.name} no GitHub (nova aba)</span>
                 </span>

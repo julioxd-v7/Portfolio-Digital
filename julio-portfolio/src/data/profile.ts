@@ -81,14 +81,22 @@ export const experience: Job[] = [
   },
 ];
 
+type Certificate = {
+  name: string;
+  issuer: string;
+  skills: string[];
+  issuedOn?: string;
+  verificationUrl?: string;
+};
+
 export const education = {
   course: "Análise e Desenvolvimento de Sistemas",
   school: "UNINASSAU",
   status: "Em andamento · previsão de conclusão em dezembro de 2026",
   certificates: [
-    { name: "AWS Data Lake: processando dados com AWS Glue", issuer: "Alura" },
-    { name: "Git e GitHub: compartilhando e colaborando em projetos", issuer: "Alura" },
-    { name: "Governança de TI: gerencie serviços e fortaleça a segurança", issuer: "Alura" },
-    { name: "Governança de dados: privacidade e proteção de dados", issuer: "Alura" },
-  ],
+    { name: "AWS Data Lake: processando dados com AWS Glue", issuer: "Alura", skills: ["Data lakes","AWS Glue"] },
+    { name: "Git e GitHub: compartilhando e colaborando em projetos", issuer: "Alura", skills: ["Controle de versão","Colaboração com GitHub"] },
+    { name: "Governança de TI: gerencie serviços e fortaleça a segurança", issuer: "Alura", skills: ["Gestão de serviços de TI","Segurança da informação"] },
+    { name: "Governança de dados: privacidade e proteção de dados", issuer: "Alura", skills: ["Privacidade","Proteção de dados"] },
+  ] as Certificate[],
 };

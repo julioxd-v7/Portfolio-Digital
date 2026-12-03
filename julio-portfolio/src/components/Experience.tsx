@@ -6,8 +6,9 @@ import SectionHeading from "./SectionHeading";
 export default function Experience() {
   return (
     <section id="experiencia" className="section paper-texture bg-[#061232]">
+      <div className="julie-margin" data-julie-slot="experiencia" />
       <div className="container-site">
-        <SectionHeading jp="経験"
+        <SectionHeading
           index="Experiência profissional"
           title="Onde estou construindo agora."
           intro="Duas frentes que se completam: a rotina de TI de uma empresa e projetos sob medida para pequenos negócios."

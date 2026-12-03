@@ -1,4 +1,6 @@
+import JulieMascot from "@/components/julie/JulieMascot";
 import Header from "@/components/Header";
+import Intro from "@/components/Intro";
 import ButtonCut from "@/components/ButtonCut";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
@@ -12,11 +14,11 @@ import { WaveDivider } from "@/components/ocean";
 export default function Home() {
   return (
     <>
+      <Intro />
       <Header />
       <ButtonCut />
       <main id="conteudo">
         <Hero />
-        <WaveDivider from="#061640" to="#050810" />
         <About />
         <Projects />
         <WaveDivider from="#050810" to="#061232" />
@@ -26,6 +28,7 @@ export default function Home() {
         <WaveDivider from="#050b1c" to="#050810" />
         <Contact />
       </main>
+      <JulieMascot />
       <Footer />
     </>
   );

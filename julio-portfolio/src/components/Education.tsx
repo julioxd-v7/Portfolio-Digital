@@ -1,14 +1,18 @@
 import { Award, GraduationCap } from "lucide-react";
 import { education } from "@/data/profile";
 import Reveal from "./Reveal";
+import CertificatePatrol from "./CertificatePatrol";
+import styles from "./education.module.css";
 import SectionHeading from "./SectionHeading";
 
 export default function Education() {
   return (
     <section id="certificados" className="section paper-texture bg-[#050b1c]">
+      <div className="julie-margin" data-julie-slot="certificados" />
       <div className="container-site">
-        <SectionHeading jp="学び" index="Formação e certificações" title="Estudo contínuo, dentro e fora da faculdade." />
+        <SectionHeading index="Formação e certificações" title="Estudo contínuo, dentro e fora da faculdade." />
 
+        <CertificatePatrol />
         <div className="grid gap-5 lg:grid-cols-12">
           <Reveal className="relative overflow-hidden rounded-3xl border border-blue/25 bg-ink p-8 sm:p-10 lg:col-span-5">
             <svg className="absolute -bottom-24 -right-24 h-72 w-72" viewBox="0 0 200 200" fill="none" aria-hidden>
@@ -31,15 +35,22 @@ export default function Education() {
                 as="li"
                 key={c.name}
                 delay={i * 80}
-                className="group relative flex flex-col justify-between gap-8 rounded-3xl border border-line bg-ink p-6 transition-all duration-500 hover:-translate-y-1 hover:border-blue/40"
+                className={`${styles.card} relative flex flex-col gap-4 rounded-3xl border bg-ink p-6 transition-colors duration-300`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-blue/10 text-blue transition-colors duration-500 group-hover:bg-blue group-hover:text-white">
+                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#fc60821a] text-[#ff91a8]">
                     <Award size={19} aria-hidden />
                   </span>
                   <span className="rounded-full border border-line px-3 py-1 text-[13px] font-medium text-paper/80">{c.issuer}</span>
                 </div>
                 <h3 className="text-[17px] font-semibold leading-snug">{c.name}</h3>
+                {c.issuedOn && <time dateTime={c.issuedOn} className="text-sm text-mute">
+                  {new Intl.DateTimeFormat("pt-BR", { dateStyle: "long", timeZone: "UTC" }).format(new Date(c.issuedOn))}
+                </time>}
+                <ul aria-label="Competências" className="flex flex-wrap gap-2">
+                  {c.skills.map(skill => <li key={skill} className="rounded-md bg-[#122442] px-2 py-1 text-xs text-paper">{skill}</li>)}
+                </ul>
+                {c.verificationUrl && <a className="mt-auto text-sm font-medium text-[#ff9eb1] underline" href={c.verificationUrl} aria-label={`Validar certificado de ${c.name}`}>Validar certificado</a>}
               </Reveal>
             ))}
           </ul>

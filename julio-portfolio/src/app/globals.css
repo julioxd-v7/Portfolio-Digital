@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Base ---------- */
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ink font-sans text-paper antialiased;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: #1246A0;
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid #F5F5F7;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  h1, h2, h3 {
+    @apply font-display;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+}
+
+/* ---------- Componentes reutilizáveis ---------- */
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-site px-5 sm:px-8;
+  }
+  .section {
+    @apply relative py-24 sm:py-32;
+  }
+  .btn {
+    @apply relative isolate inline-flex min-h-[48px] items-center justify-center gap-2 overflow-hidden rounded-full px-6 text-[15px] font-semibold transition duration-300;
+  }
+  .btn-primary {
+    @apply btn bg-blue text-white hover:-translate-y-0.5 hover:bg-ocean;
+  }
+  .btn-ghost {
+    @apply btn border border-white/15 text-paper hover:-translate-y-0.5 hover:border-paper hover:text-white;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-white/[0.02] px-3 py-1 text-[13px] font-medium text-paper/85;
+  }
+  .label {
+    @apply text-sm font-medium text-mute;
+  }
+}
+
+/* Revelação ao rolar: só esconde quando o JavaScript está ativo */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+.js .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Textura granulada de gravura (ruído SVG) */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.09;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.paper-texture {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .91 0 0 0 0 .96 0 0 0 0 1 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+}
+
+/* Botões: onda que sobe ao passar o mouse e corte no meio ao selecionar */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: auto -50% -100% -50%;
+  height: 100%;
+  z-index: -1;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M0 6c10-6 20-6 30 0s20 6 30 0 20-6 30 0 20 6 30 0v6H0z' fill='%2332B8DC' fill-opacity='.55'/%3E%3C/svg%3E") repeat-x 0 0 / 120px 12px,
+    linear-gradient(#32B8DC8c, #32B8DC8c) no-repeat 0 11px / 100% 100%;
+  transition: bottom 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation: btn-wave 2.4s linear infinite;
+}
+.btn:hover::before,
+.btn:focus-visible::before {
+  bottom: -18%;
+}
+@keyframes btn-wave {
+  to { background-position: 120px 0, 0 11px; }
+}
+.btn::after {
+  content: "";
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  top: 50%;
+  height: 2px;
+  background: #E8F4FF;
+  transform: translateY(-50%) rotate(-8deg) scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  pointer-events: none;
+}
+.btn:active::after,
+.btn.is-cut::after {
+  animation: btn-cut 0.45s ease-out forwards;
+}
+.btn:active,
+.btn.is-cut {
+  clip-path: polygon(0 0, 100% 0, 100% 44%, 0 56%, 0 58%, 100% 46%, 100% 100%, 0 100%);
+}
+@keyframes btn-cut {
+  0% { opacity: 1; transform: translateY(-50%) rotate(-8deg) scaleX(0); }
+  60% { opacity: 1; transform: translateY(-50%) rotate(-8deg) scaleX(1); }
+  100% { opacity: 0; transform: translateY(-50%) rotate(-8deg) scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

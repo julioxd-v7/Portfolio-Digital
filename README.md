@@ -48,6 +48,12 @@ As prévias dos projetos são ilustrações em código baseadas nos READMEs. Par
 1. Salve a imagem em `public/projects/` (proporção 16:10, por exemplo 1600×1000).
 2. Em `src/data/projects.ts`, preencha `image: "/projects/nome-do-arquivo.png"` no projeto.
 
+## Sol animado e integração com Julie
+
+O Sol usa um SVG em camadas e respeita a preferência por movimento reduzido. O visitante pode ocultá-lo pelo botão abaixo do personagem.
+
+Quando a mascote Julie estiver no site, marque o elemento dela com `data-julie`. A animação ou fala da mascote pode emitir `window.dispatchEvent(new CustomEvent("portfolio:julie", { detail: { action: "pose" } }))`. As ações aceitas são `pose`, `speak` e `look`. Julie também pode ouvir `portfolio:sun` para reagir ao clique no Sol. O campo `detail.expression` descreve a expressão ativada.
+
 ## Estrutura
 
 ```
@@ -65,3 +71,9 @@ src/
 - Acessível: link "Pular para o conteúdo", foco visível, rótulos para leitores de tela
 - Fontes hospedadas no próprio site (sem depender do Google Fonts)
 - SEO: título, descrição, Open Graph, dados estruturados de pessoa, sitemap e robots
+
+## Temas diurno e noturno
+
+O Sol ativa o tema noturno e a Lua retorna ao tema diurno. Na primeira visita, o site segue o tema do sistema. A escolha manual é salva no navegador.
+
+A paleta fica em `src/app/themes.css`. O controlador está em `src/components/theme.ts`, e a Lua articulada está em `src/components/sun/MoonCharacter.tsx`.

@@ -1,0 +1,102 @@
+:root {
+  --ink:240 244 248; --navy:224 237 250; --surface:255 255 255;
+  --raised:247 251 255; --line:184 205 226; --ocean:40 123 255;
+  --blue:21 101 192; --cyan:0 108 132; --paper:16 24 40; --mute:62 82 108;
+  --sky-top:#c0e6ff; --sky-bottom:#f0f4f8; --sea:#79bee3;
+  color-scheme:light;
+}
+:root[data-theme="night"] {
+  --ink:9 6 18; --navy:21 13 37; --surface:33 19 51;
+  --raised:44 27 67; --line:81 57 117; --ocean:139 92 246;
+  --blue:175 140 255; --cyan:196 181 253; --paper:245 240 255; --mute:198 184 220;
+  --sky-top:#322053; --sky-bottom:#150d25; --sea:#17153b;
+  color-scheme:dark;
+}
+.themed-sky { background:linear-gradient(165deg,var(--sky-top),var(--sky-bottom) 72%,var(--sea)); }
+.themed-sky::before {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse 130px 24px at 15% 12%,#ffffffa0,transparent),
+    radial-gradient(ellipse 250px 35px at 75% 22%,#ffffff8c,transparent);
+}
+[data-theme="night"] .themed-sky::before {
+  background:
+    radial-gradient(ellipse 220px 39px at 26% 20%,#9066bb4d,transparent),
+    radial-gradient(ellipse 230px 28px at 82% 11%,#6f45ab71,transparent),
+    radial-gradient(circle at 31% 39%,#fff5 1px,transparent 1.8px) 0 0 / 147px 103px,
+    radial-gradient(circle at 63% 72%,#ffdd969c 1px,transparent 1.7px) 0 0 / 197px 129px;
+}
+.theme-tech-card {
+  background:linear-gradient(155deg,rgb(var(--surface)),rgb(var(--raised)));
+  border-color:rgb(var(--line));
+  box-shadow:0 12px 28px #29215017;
+}
+.theme-switch {
+  display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:50%;
+  border:1px solid rgb(var(--line));color:rgb(var(--paper));font-size:1.3rem;
+  background:rgb(var(--surface));
+}
+.theme-switch:focus-visible {outline:2px solid rgb(var(--blue));outline-offset:3px;}
+.theme-moon {width:100%;height:100%;filter:drop-shadow(0 0 15px #ffd43b65);}
+.moon-pupil {transform:translateX(var(--eye-x,0));}
+.moon-eye,.moon-grin {transform-box:fill-box;transform-origin:center;}
+[data-theme="night"] .surf-foreground {filter:hue-rotate(38deg) brightness(.73);}
+[data-theme="day"] .surf-foreground {filter:brightness(1.24);}
+#mar::after {
+  content:"";position:absolute;inset:55% 0 5%;pointer-events:none;
+  background:repeating-linear-gradient(174deg,transparent 0 19px,#fff5 21px,transparent 24px);
+  mask-image:radial-gradient(ellipse at 73% 70%,black,transparent 55%);
+}
+[data-theme="night"] #mar::after {background:repeating-linear-gradient(174deg,transparent 0 19px,#d8a96b7a 21px,#9e73fe4f 22px,transparent 24px);}
+.sunny-lanterns {display:none;}
+[data-theme="night"] .sunny-lanterns {
+  display:block;position:absolute;z-index:2;top:78%;left:66%;width:5px;height:5px;
+  border-radius:50%;background:#ffe5a2;box-shadow:0 0 8px 3px #ffd25aaf,10px 2px 7px 2px #ffd25a;
+}
+[data-theme="night"] .sunny-ship img {filter:brightness(.86) drop-shadow(0 0 3px #caa5ff70);}
+[data-theme="night"] [data-julie] canvas,[data-theme="night"] [data-julie] img {filter:drop-shadow(0 0 7px #b67aff9a);}
+[data-theme="night"] [data-julie] [data-speaking="true"] {background:#27163e;border-color:#8061bc;}
+@media (prefers-reduced-motion:no-preference) {
+  body,header,main section,footer,.theme-tech-card {transition:background-color .65s,color .5s,border-color .5s;}
+  .themed-sky::before {animation:theme-clouds 16s ease-in-out infinite alternate;}
+  .theme-moon {animation:moon-rise .63s ease-out both,moon-hover 6s .63s ease-in-out infinite alternate;}
+  .moon-eye {animation:moon-blink 6s ease-in-out infinite;}
+  .theme-moon[data-laugh="true"] .moon-grin {animation:moon-laugh .22s ease-in-out 5 alternate;}
+  #sun-character[data-departing="true"] button:first-child {animation:celestial-set .48s ease-in both;}
+  #mar::after {animation:theme-clouds 8s ease-in-out infinite alternate;}
+}
+@keyframes theme-clouds {to {transform:translateX(16px);}}
+@keyframes moon-rise {from {transform:translateY(24px);opacity:0;}to {transform:none;opacity:1;}}
+@keyframes moon-hover {to {transform:translateY(-7px) rotate(-3deg);filter:drop-shadow(0 0 20px #ffd43b80);}}
+@keyframes moon-blink {0%,44%,50%,100% {scale:1;}47% {scale:1 .08;}}
+@keyframes moon-laugh {to {scale:1 1.24;}}
+@keyframes celestial-set {to {transform:translateY(26px);opacity:0;}}
+[data-theme="night"] .btn-primary {color:#150d25;}
+[data-theme="day"] .btn-primary:hover {background:#10539e;}
+[data-theme="night"] [data-glitch-canvas] {filter:hue-rotate(66deg) drop-shadow(0 0 4px #ae74ff);}
+[data-theme="night"] #sun-character::before {background:radial-gradient(circle,#ffd43b35,transparent 66%);}
+.themed-sky::after {
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(165deg,#322053,#150d25 72%,#17153b);
+  opacity:0;
+}
+.themed-sky {isolation:isolate;background:linear-gradient(165deg,#c0e6ff,#f0f4f8 72%,#79bee3);}
+[data-theme="night"] .themed-sky::after {opacity:1;}
+@media (prefers-reduced-motion:no-preference) {.themed-sky::after {transition:opacity .75s ease-in-out;}}
+
+.ocean-cloudbank {
+  position:absolute; inset:0 -3%; pointer-events:none;
+  background:url("/assets/ocean-clouds-soft.webp") center 14% / 108% auto no-repeat;
+  opacity:.9;
+  mask-image:linear-gradient(transparent,#000 13%,#000 78%,transparent);
+}
+[data-theme="night"] .ocean-cloudbank {filter:sepia(.5) hue-rotate(210deg) brightness(.55);opacity:.44;}
+@media (max-width:600px) {.ocean-cloudbank {background-size:160% auto;background-position:center 7%;}}
+@media (prefers-reduced-motion:no-preference) {.ocean-cloudbank {animation:cloudbank-drift 46s ease-in-out infinite alternate;}}
+@keyframes cloudbank-drift {to {transform:translate(3%,1%);}}
+.projects-surface { background:linear-gradient(180deg,rgb(var(--ink)),rgb(var(--surface)) 52%,rgb(var(--ink))); }
+[data-theme="night"] .projects-surface { --ink:6 4 8; --surface:30 15 44; --paper:234 218 250; }
+[data-theme="night"] .footer-sea {display:none;}
+[data-theme="night"] footer [data-julie-slot="fim"] {position:relative; margin-left:auto;}
+
+:root:not([data-theme="night"]) .experience-gengar {display:none;}

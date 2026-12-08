@@ -17,7 +17,6 @@ import {
 } from "./sunAnimation";
 import styles from "./sun.module.css";
 
-const storageKey = "portfolio.sun.hidden";
 
 export default function SunScene() {
   const theme = useTheme();
@@ -30,7 +29,6 @@ export default function SunScene() {
   const resetTimer = useRef<number>(0);
   const [expression, setExpression] = useState<SunExpression>("idle");
   const [replay, setReplay] = useState(0);
-  const [hidden, setHidden] = useState(false);
   const [ready, setReady] = useState(false);
   const [inView, setInView] = useState(true);
   const [period, setPeriod] = useState<SunPeriod>("afternoon");
@@ -59,7 +57,7 @@ export default function SunScene() {
     function sync() {
       window.clearTimeout(timer);
       const now = new Date();
-      const next = periodAt(now.getHours());
+      const next = periodAt(now.getHours(), now.getMinutes());
       if (previous !== next) {
         previous = next;
         window.clearTimeout(resetTimer.current);
@@ -82,11 +80,6 @@ export default function SunScene() {
   }, [play]);
 
   useEffect(() => {
-    try {
-      setHidden(window.localStorage.getItem(storageKey) === "true");
-    } catch {
-      // Storage can be unavailable in private browsing.
-    }
     setReady(true);
     return () => window.clearTimeout(resetTimer.current);
   }, []);
@@ -100,7 +93,7 @@ export default function SunScene() {
 
   useEffect(() => {
     const element = rig.current;
-    if (theme === "night" || hidden || !inView || !element) return;
+    if (theme === "night" || !inView || !element) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     let lastActivity = performance.now();
@@ -190,22 +183,8 @@ export default function SunScene() {
       motion.removeEventListener("change", onLeave);
       onLeave();
     };
-  }, [hidden, inView, period, play, theme]);
+  }, [inView, period, play, theme]);
 
-  function toggleVisibility() {
-    const next = !hidden;
-    setHidden(next);
-    if (next) {
-      window.clearTimeout(resetTimer.current);
-      current.current = "idle";
-      setExpression("idle");
-    }
-    try {
-      window.localStorage.setItem(storageKey, String(next));
-    } catch {
-      // The toggle still works without storage.
-    }
-  }
 
   return (
     <div
@@ -215,7 +194,7 @@ export default function SunScene() {
       data-period={period}
       data-sun-active={ready && inView}
     >
-      <div id="sun-character" className={styles.stage} hidden={hidden} data-departing={departing}>
+      <div id="sun-character" className={styles.stage} data-departing={departing}>
         <button
           className={styles.trigger}
           type="button"
@@ -225,11 +204,14 @@ export default function SunScene() {
             if (departing) return;
             if (theme === "day") play("surprise", "click");
             if (matchMedia("(prefers-reduced-motion: reduce)").matches) { toggleTheme(); return; }
+            // Sol → transição Currents (noite); Lua → transição Ascension (dia).
+            // As transições trocam o tema por trás das próprias animações.
+            const box = (rig.current ?? document.getElementById("sun-character"))?.getBoundingClientRect();
             setDeparting(true);
-            themeTimer.current = window.setTimeout(() => {
-              toggleTheme();
-              setDeparting(false);
-            }, 480);
+            window.dispatchEvent(new CustomEvent("portfolio:theme-transition", {
+              detail: { to: theme === "day" ? "night" : "day", x: box ? box.left + box.width / 2 : innerWidth / 2 },
+            }));
+            themeTimer.current = window.setTimeout(() => setDeparting(false), 700);
           }}
         >
           {theme === "night" ? <MoonCharacter /> : <span className={styles.float}>
@@ -244,9 +226,7 @@ export default function SunScene() {
           </span>}
         </button>
       </div>
-      <button className={styles.toggle} type="button" disabled={!ready} aria-controls="sun-character" aria-expanded={!hidden} onClick={toggleVisibility}>
-        {theme === "night" ? (hidden ? "Mostrar Lua" : "Ocultar Lua") : (hidden ? "Mostrar Sol" : "Ocultar Sol")}
-      </button>
+
     </div>
   );
 }

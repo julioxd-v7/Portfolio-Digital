@@ -3,6 +3,7 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/manrope";
 import "./globals.css";
 import "./themes.css";
+import "./radio.css";
 import { profile, site } from "@/data/profile";
 
 export const metadata: Metadata = {

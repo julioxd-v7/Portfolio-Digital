@@ -14,7 +14,7 @@ export default function HeroSurf() {
         <path d="M80 131q25-4 52 2t55 1m110-10q24-5 48 1t45 3m61 4q20-6 42-8t38-7" stroke="#769eb3" strokeWidth="1.6"/>
         <path d="M145 138q17 2 34 0m150-8q22 1 43 4m91-2q14-5 28-5m19-5 14-3" stroke="#dae4d7" strokeWidth=".8"/>
       </g>
-      <path fill="#050810" d="M0 144 Q72 132 126 142 T281 139 T431 139 T586 132 Q614 128 640 132 V148 H0Z"/>
+      <path style={{ fill: "rgb(var(--ink))" }} d="M0 144 Q72 132 126 142 T281 139 T431 139 T586 132 Q614 128 640 132 V148 H0Z"/>
       </svg>
       <div className="sunny-anchor sunny-spray">
         <svg viewBox="0 0 198 244" width="100%" height="100%" fill="#c2e9ee">

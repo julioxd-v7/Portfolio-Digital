@@ -5,7 +5,7 @@ import SectionHeading from "./SectionHeading";
 
 export default function Experience() {
   return (
-    <section id="experiencia" className="section paper-texture bg-navy">
+    <section id="experiencia" className="section">
       <div className="julie-margin" data-julie-slot="experiencia" data-julie-patrol />
       <div className="julie-margin julie-margin--left" data-julie-slot="experiencia" data-julie-patrol />
       <div className="container-site">
@@ -25,7 +25,6 @@ export default function Experience() {
               <Reveal as="li" key={job.company} delay={i * 100} className="relative grid gap-4 pb-12 last:pb-0 md:grid-cols-4 md:gap-10">
                 <div className="hidden pt-3 text-right md:block">
                   <span className="font-display text-[22px] font-semibold leading-tight text-paper">{job.period}</span>
-                  {i === 0 && <img src="/assets/gengar.webp" alt="" width={128} height={116} className="experience-gengar ml-auto mt-4 w-32" />}
                 </div>
                 <div className="relative pl-16 md:col-span-3">
                   <span
@@ -43,7 +42,6 @@ export default function Experience() {
                   >
                     <div className={`julie-patrol ${i % 2 === 0 ? "julie-patrol--left" : ""}`} data-julie-slot="experiencia" data-julie-patrol />
                     <p className="mb-2 text-[15px] font-medium text-mute md:hidden">{job.period}</p>
-                    {i === 0 && <img src="/assets/gengar.webp" alt="" width={82} height={74} className="experience-gengar mb-3 w-20 md:hidden" />}
                     <h3 className="text-[clamp(24px,2.6vw,30px)] font-semibold leading-tight">{job.company}</h3>
                     <p className={`mt-1.5 font-medium ${isRed ? "text-blue" : "text-paper"}`}>{job.role}</p>
                     {job.summary && <p className="mt-5 max-w-[62ch] leading-relaxed text-paper/80">{job.summary}</p>}

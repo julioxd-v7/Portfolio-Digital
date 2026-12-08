@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 /*
   Glitch de teletransporte inspirado em "pixel sorting" / datamosh:
-  estrias verticais coloridas, borrões horizontais e fatias da própria Julie
+  estrias verticais coloridas, borrões horizontais e fatias da própria Soph
   esticadas e deslocadas, que se desfazem em ~650 ms.
   Desenhado em canvas sobre a personagem; não roda com "reduzir movimento".
 */
@@ -26,7 +26,7 @@ export default function GlitchBurst({ trigger }: { trigger: number }) {
     canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    // Fonte das fatias: o canvas ou a imagem da Julie dentro do mesmo ator.
+    // Fonte das fatias: o canvas ou a imagem da Soph dentro do mesmo ator.
     const host = canvas.parentElement;
     const source = host?.querySelector<HTMLCanvasElement | HTMLImageElement>("canvas:not([data-glitch-canvas]), img");
     const inner = { x: w * 0.22, y: h * 0.12, w: w * 0.56, h: h * 0.76 };
@@ -40,7 +40,7 @@ export default function GlitchBurst({ trigger }: { trigger: number }) {
       const power = 1 - t; // forte no começo, some no fim
       ctx.globalAlpha = 0.35 + power * 0.65;
 
-      // 1) Fatias da Julie esticadas para baixo (pixel sorting) e deslocadas para os lados
+      // 1) Fatias da Soph esticadas para baixo (pixel sorting) e deslocadas para os lados
       if (source && (source as HTMLImageElement).complete !== false) {
         const sw = (source as HTMLCanvasElement).width || (source as HTMLImageElement).naturalWidth;
         const sh = (source as HTMLCanvasElement).height || (source as HTMLImageElement).naturalHeight;

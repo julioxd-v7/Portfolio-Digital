@@ -2,10 +2,10 @@ import "@fontsource-variable/sora";
 import { Fragment } from "react";
 import { ArrowRight } from "lucide-react";
 import { profile } from "@/data/profile";
-import { hero, skillGroups } from "@/data/hero";
+import { hero } from "@/data/hero";
+import SkillsArcadeSection from "./skills-tv/SkillsArcadeSection";
 import { GithubIcon } from "./brand-icons";
 import { Droplets } from "./ocean";
-import HeroSurf from './HeroSurf';
 import SunScene from "./sun/SunScene";
 
 /** Converte **trecho** em destaque azul. */
@@ -27,7 +27,7 @@ function Highlight({ text }: { text: string }) {
 
 function Avatar() {
   return (
-    <button type="button" aria-label="Foto de Júlio Vinícius, chamar Julie" className="profile-orbit relative shrink-0" data-profile-portrait>
+    <button type="button" aria-label="Foto de Júlio Vinícius, chamar Soph" className="profile-orbit relative shrink-0" data-profile-portrait>
       <span className="relative block h-[108px] w-[108px] overflow-hidden rounded-full bg-surface sm:h-[128px] sm:w-[128px]">
         {hero.photo ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -42,35 +42,11 @@ function Avatar() {
   );
 }
 
-function SkillCard({ group, index }: { group: (typeof skillGroups)[number]; index: number }) {
-  return (
-    <div
-      className="grain relative min-w-0 animate-rise rounded-2xl border border-white/[0.08] theme-tech-card p-3 transition-all duration-500 hover:-translate-y-1 hover:border-cyan/30 sm:p-5"
-      style={{ animationDelay: `${300 + index * 90}ms` }}
-    >
-      <div className={`julie-patrol ${index % 2 === 0 ? "julie-patrol--left" : ""}`} data-julie-slot="inicio" data-julie-patrol />
-      <div className="relative flex items-start justify-between gap-1.5 sm:gap-3">
-        <h3 className="min-w-0 text-sm font-semibold leading-snug text-paper [overflow-wrap:anywhere] sm:text-[15.5px]">{group.title}</h3>
-      </div>
-      <ul className="relative mt-3 flex flex-wrap gap-x-2 gap-y-2 sm:mt-4 sm:gap-x-3.5">
-        {group.items.map((t) => (
-          <li key={t.name} className="inline-flex max-w-full items-center gap-1.5 text-[13px] text-paper/80">
-            <t.icon size={14} className="shrink-0 text-cyan/90" aria-hidden />
-            <span className="min-w-0 [overflow-wrap:anywhere]">{t.name}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 export default function Hero() {
   return (
-    <section id="inicio" className="relative isolate overflow-hidden pb-[clamp(100px,26vw,238px)] pt-[88px] sm:pt-[96px]">
+    <section id="inicio" className="relative isolate overflow-hidden pb-16 pt-[88px] sm:pb-20 sm:pt-[96px]">
       {/* Céu e mar: gradiente profundo, textura de papel e ondas nas extremidades */}
       <div className="paper-texture absolute inset-0 -z-20 themed-sky" aria-hidden><div className="ocean-cloudbank" /></div>
-      <HeroSurf />
-      <div data-julie-slot="mar" />
       <Droplets />
 
       <div className="container-site grid grid-cols-1 items-center gap-y-8 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-4">
@@ -79,7 +55,7 @@ export default function Hero() {
           <div className="hero-identity animate-rise">
             <Avatar />
             <SunScene />
-            {/* Julie perto do Sol: fica cansada com o calor */}
+            {/* Soph perto do Sol: fica cansada com o calor */}
             <div className="julie-sun-slot" data-julie-slot="inicio" data-julie-patrol data-julie-sun data-julie-face="left" />
             <div className="min-w-0">
               <h1 className="font-display text-[clamp(28px,3.6vw,42px)] font-bold leading-none tracking-[-0.035em]">{profile.name}</h1>
@@ -91,7 +67,7 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Julie perto da foto: convida a conhecer o portfólio */}
+          {/* Soph perto da foto: convida a conhecer o portfólio */}
           <div className="julie-photo-slot" data-julie-slot="inicio" data-julie-patrol data-julie-photo />
 
           <p className="mt-3 flex animate-rise flex-wrap items-center gap-x-4 gap-y-1.5 border-l-2 border-blue py-1 pl-4 font-display text-[13px] font-semibold uppercase tracking-[0.12em] text-paper/90 [animation-delay:120ms] sm:text-[14px]">
@@ -124,16 +100,12 @@ export default function Hero() {
 
 
 
-        {/* Direita: competências técnicas em cards */}
+        {/* Direita: terminal interativo de competências */}
         <div className="relative order-3 mt-6 lg:col-span-5 lg:mt-0">
           <h2 className="sr-only">Competências técnicas</h2>
-          {/* Julie perto da foto: canto superior direito, virada para a esquerda (para o Júlio) */}
+          {/* Soph perto da foto: canto superior direito, virada para a esquerda (para o Júlio) */}
           <div className="profile-julie-slot ml-auto" data-julie-slot="inicio" data-julie-profile data-julie-face="left" />
-          <div className="grid grid-cols-2 gap-3 sm:gap-4">
-            {skillGroups.map((g, i) => (
-              <SkillCard key={g.title} group={g} index={i} />
-            ))}
-          </div>
+          <SkillsArcadeSection />
           <div data-julie-slot="tecnologias" />
           {hero.capri && (
             // eslint-disable-next-line @next/next/no-img-element

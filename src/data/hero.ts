@@ -29,7 +29,7 @@ export const hero = {
   },
   positioning: ["Desenvolvimento de software", "Suporte de TI"],
   // Trechos entre ** ** aparecem em azul.
-  headline: "Software que transforma **ideias** em **soluções reais**.",
+  headline: "Se uma tarefa se repete, eu penso em **código**.",
   intro:
     "Sou estudante de Análise e Desenvolvimento de Sistemas, desenvolvedor web e estagiário de TI. Atuo no desenvolvimento de aplicações, automações e sistemas, buscando transformar necessidades reais em soluções tecnológicas eficientes.",
 };

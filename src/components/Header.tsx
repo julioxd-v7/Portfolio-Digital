@@ -61,7 +61,7 @@ export default function Header() {
       }`}
     >
       <nav aria-label="Principal" className="container-site flex h-[68px] items-center justify-between gap-6">
-        <a href="#inicio" className="group font-display text-[20px] font-bold tracking-[-0.03em]" aria-label="julio.dev, voltar ao início">
+        <a href="#inicio" className="brand-scan group font-display text-[20px] font-bold tracking-[-0.03em]" aria-label="julio.dev, voltar ao início">
           julio<span className="text-blue transition-colors group-hover:text-cyan">.</span>dev
         </a>
 

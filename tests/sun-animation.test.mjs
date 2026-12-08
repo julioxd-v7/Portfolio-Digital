@@ -26,9 +26,9 @@ test("gaze stays inside the eye at any pointer distance", () => {
   assert.deepEqual(animation.gazeFromOffset(-1000, 1000), { x: -7, y: 4 });
 });
 
-test("local clock changes mood at the four six-hour boundaries", () => {
-  for (const [hour, expected] of [[0,"sleeping"],[5,"sleeping"],[6,"morning"],[11,"morning"],[12,"afternoon"],[17,"afternoon"],[18,"tired"],[23,"tired"]]) {
-    assert.equal(animation.periodAt(hour), expected);
+test("sun sleeps from 21:00 to 04:30 local time", () => {
+  for (const [hour, minute, expected] of [[0,0,"sleeping"],[4,29,"sleeping"],[4,30,"morning"],[6,0,"morning"],[11,59,"morning"],[12,0,"afternoon"],[17,59,"afternoon"],[18,0,"tired"],[20,59,"tired"],[21,0,"sleeping"],[23,30,"sleeping"]]) {
+    assert.equal(animation.periodAt(hour, minute), expected);
   }
 });
 

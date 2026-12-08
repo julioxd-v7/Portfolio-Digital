@@ -1,8 +1,10 @@
 export type SunExpression = "idle" | "laugh" | "wideLaugh" | "smirk" | "surprise" | "julie" | "grumble" | "yawning" | "wakingUp";
 export type SunPeriod = "sleeping" | "morning" | "afternoon" | "tired";
 
-export function periodAt(hour: number): SunPeriod {
-  if (hour < 6) return "sleeping";
+/** O Sol dorme das 21h às 4h30 (horário local do visitante). */
+export function periodAt(hour: number, minute = 0): SunPeriod {
+  const t = hour * 60 + minute;
+  if (t >= 21 * 60 || t < 4 * 60 + 30) return "sleeping";
   if (hour < 12) return "morning";
   if (hour < 18) return "afternoon";
   return "tired";

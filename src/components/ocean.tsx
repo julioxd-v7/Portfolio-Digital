@@ -1,3 +1,4 @@
+import SnoopyRider from "./SnoopyRider";
 /*
   Ilustrações oceânicas em SVG, inspiradas nas gravuras ukiyo-e:
   GreatWave (onda grande com crista de espuma), CardWave (recortes para os cards),
@@ -28,7 +29,7 @@ function Foam({ from, c1, c2, to, count, r, id }: { from: Pt; c1: Pt; c2: Pt; to
 }
 
 /** Onda grande: fundo do mar em camadas, corpo da onda com listras e crista de espuma em garras. */
-export function GreatWave({ className = "", flip = false, id = "gw" }: { className?: string; flip?: boolean; id?: string }) {
+export function GreatWave({ className = "", flip = false, id = "gw", rider }: { className?: string; flip?: boolean; id?: string; rider?: string }) {
   return (
     <svg className={className} viewBox="0 0 600 300" fill="none" aria-hidden preserveAspectRatio="xMidYMax slice" style={flip ? { transform: "scaleX(-1)" } : undefined}>
       <defs>
@@ -56,6 +57,7 @@ export function GreatWave({ className = "", flip = false, id = "gw" }: { classNa
       <path d="M140 152c40-54 104-84 172-74 52 8 78 44 66 76" stroke="#E8F4FF" strokeWidth="3" strokeLinecap="round" />
       <Foam id={`${id}a`} from={[140, 152]} c1={[180, 98]} c2={[244, 68]} to={[312, 78]} count={14} r={6} />
       <Foam id={`${id}b`} from={[312, 78]} c1={[364, 86]} c2={[390, 122]} to={[378, 154]} count={7} r={5} />
+      {rider && <SnoopyRider href={rider} />}
       {/* Ondulação da frente */}
       <path d="M0 300v-26c50-8 90-22 140-18s90 22 150 18 110-24 170-22 100 14 140 10v38z" fill="#061640" />
       <path d="M0 276c50-8 90-22 140-18s90 22 150 18 110-24 170-22 100 14 140 10" stroke="#32B8DC" strokeOpacity=".5" strokeWidth="1.2" />

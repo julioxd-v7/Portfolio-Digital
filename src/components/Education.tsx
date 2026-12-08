@@ -6,10 +6,15 @@ import SectionHeading from "./SectionHeading";
 
 export default function Education() {
   return (
-    <section id="certificados" className="section paper-texture bg-navy">
+    <section id="certificados" className="section">
       <div className="julie-margin" data-julie-slot="certificados" data-julie-patrol />
       <div className="julie-margin julie-margin--left" data-julie-slot="certificados" data-julie-patrol />
-      <div className="container-site">
+      <div className="container-site relative">
+        {/* Gengar dançando (decorativo; parado para quem prefere menos movimento) */}
+        <picture className="gengar-dance" aria-hidden>
+          <source srcSet="/assets/gengar-dance-still.webp" media="(prefers-reduced-motion: reduce)" />
+          <img src="/assets/gengar-dance.webp" alt="" width={320} height={280} loading="lazy" decoding="async" />
+        </picture>
         <SectionHeading index="Formação e certificações" title="Estudo contínuo, dentro e fora da faculdade." />
 
         <div className="grid gap-5 lg:grid-cols-12">

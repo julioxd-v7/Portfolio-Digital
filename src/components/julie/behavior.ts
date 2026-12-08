@@ -96,7 +96,7 @@ export const aboutJulio: Reaction[] = [
   {pose:"pointing", line:"Quer ver o que ele já construiu? Os projetos tão logo ali embaixo."},
 ];
 
-// Perto do Sol a Julie fica cansada com o calor.
+// Perto do Sol a Soph fica cansada com o calor.
 export const sunLines: Reaction[] = [
   {pose:"relaxing", line:"Ufa… tá muito sol aqui!"},
   {pose:"bored", line:"Esse Sol não dá folga. Tô derretendo."},

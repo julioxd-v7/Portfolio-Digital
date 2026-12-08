@@ -73,7 +73,7 @@ export default function JulieMascot(){
     syncMotion();media.addEventListener("change",syncMotion);
     let previous:SunPeriod|undefined;
     function clock(){
-      const next=periodAt(new Date().getHours());
+      const d=new Date();const next=periodAt(d.getHours(),d.getMinutes());
       if(previous===next)return;
       setPeriod(next);
       if(next==="morning" && previous==="sleeping")react({pose:"wakingUp",line:"Olha quem resolveu aparecer!"},false,false);
@@ -81,7 +81,7 @@ export default function JulieMascot(){
     }
     clock();
     const nodes=Array.from(document.querySelectorAll<HTMLElement>("[data-julie-slot]"));
-    let frame=0, current:HTMLElement|null=null, quietUntil=0;
+    let frame=0, current:HTMLElement|null=null, quietUntil=0, visitUntil=0;
     // Motivo para teletransportar: a pessoa navegou (menu, link interno ou rolagem para outra seção).
     let navTarget="";
     const arrivals:Pose[]=["surprised","pointing","shaka","explaining","calling","celebrating"];
@@ -117,7 +117,7 @@ export default function JulieMascot(){
       window.setTimeout(schedule,500);window.setTimeout(schedule,1100);
     }
     document.addEventListener("click",navClick);
-    const protectedSelector="header,main h1,main h2,main h3,main p,main a,main button,main form,main img[alt]:not([alt='']),#inicio .grain";
+    const protectedSelector="header,main h1,main h2,main h3,main p,main a,main button,main form,main img[alt]:not([alt='']),#inicio .grain,#tecnologias";
     const attentionSelector="p,h1,h2,h3,a,button,input,textarea,select,form,[contenteditable=true]";
     function outsideJulie(el:Element|null){return el&&!el.closest("[data-julie]");}
     function attention(){
@@ -129,7 +129,7 @@ export default function JulieMascot(){
     }
     function locate(nearPortrait=false){
       frame=0;
-      if(!nodes.length)return;
+      if(!nodes.length || document.hidden || live.current.prefs.mode==="hidden")return;
       const now=performance.now(), silent=attention();
       reading.current=silent;
       if(silent&&!directAct.current&&busy.current){clearTimeout(reset.current);busy.current=0;setAct(null);}
@@ -140,8 +140,18 @@ export default function JulieMascot(){
         return r.left>=0&&r.right<=innerWidth+1&&r.top>=66&&r.top+Math.min(r.height,96)<=innerHeight+1&&
           !obstacles.some(({el,r:o})=>!el.contains(node)&&!(node.hasAttribute("data-julie-patrol")&&el.classList.contains("grain"))&&o.left<r.right-1&&o.right>r.left+1&&o.top<r.bottom-1&&o.bottom>r.top+1);
       }
+      // Visita à rádio JULIO FM: chega perto do toca-discos por alguns segundos.
+      const spot=document.querySelector<HTMLElement>("[data-julie-radio-spot]");
+      if(now<visitUntil&&spot&&!live.current.open){
+        const sr=spot.getBoundingClientRect();
+        if(sr.top>=66&&sr.left>=0&&sr.right<=innerWidth+1){
+          if(current!==spot)teleport(spot,!!current&&!media.matches&&live.current.prefs.animation);
+          setVisible(!document.hidden);return;
+        }
+      }
+      const visiting=!!current?.hasAttribute("data-julie-radio-spot");
       const portraitSlot=nearPortrait?nodes.find(node=>node.hasAttribute("data-julie-profile")&&safe(node)):undefined;
-      if(portraitSlot&&!live.current.open&&live.current.prefs.mode!=="hidden"){
+      if(portraitSlot&&!live.current.open){
         if(current!==portraitSlot)teleport(portraitSlot);setVisible(true);
         react({pose:"surprised",line:"Oi! Tô aqui pertinho. Deixa eu te contar dele."},true,false,true);
         return;
@@ -156,7 +166,7 @@ export default function JulieMascot(){
         const score=!current&&node.id==="julie" ? -1 : Math.abs((r.top+r.bottom)/2-innerHeight*.53)-(inTarget(node)?10000:0);
         if(score<distance){distance=score;best=node;}
       }
-      if(!live.current.open && (!current || !safe(current) || roaming&&!silent) && best!==current && distance<Infinity){
+      if(!live.current.open && (!current || visiting || !safe(current) || roaming&&!silent) && best!==current && distance<Infinity){
         teleport(best,!!current&&safe(current)&&!silent&&!media.matches&&live.current.prefs.animation);
         if(inTarget(best))navTarget="";
       }
@@ -165,9 +175,12 @@ export default function JulieMascot(){
     }
     const schedule=()=>{if(!frame)frame=requestAnimationFrame(()=>locate());};
     function activity(){lastInput.current=performance.now();}
+    let lastScrollCheck = -Infinity;
     function scroll(){
       quietUntil=performance.now()+1800;
-      activity();schedule();
+      activity();
+      const now = performance.now();
+      if (now - lastScrollCheck >= 80) { lastScrollCheck = now; schedule(); }
     }
     function signal(e:Event){
       const el=e.target instanceof Element?e.target:null;
@@ -210,8 +223,44 @@ export default function JulieMascot(){
     const clockTimer=setInterval(clock,15000),idleTimer=setInterval(tick,1200);
     window.addEventListener("scroll",scroll,{passive:true});window.addEventListener("resize",schedule);
     window.addEventListener("pointermove",activity,{passive:true});window.addEventListener("keydown",activity);
-    window.addEventListener("portfolio:sun",sun);document.addEventListener("visibilitychange",refresh);
+    window.addEventListener("portfolio:sun",sun);
+    // Reações às transições de tema
+    const stage=(e:Event)=>{
+      const st=(e as CustomEvent<string>).detail;
+      if(st==="fall")react({pose:"surprised",line:"Uau! De onde veio essa esfera?!"},true,false);
+      if(st==="impact")react({pose:"pointing",line:"Olha as ondas roxas se espalhando!"},true,false);
+      if(st==="ascend")react({pose:"thinking",line:"Uma escada no meio das nuvens…"},true,false);
+      if(st==="dawn")react({pose:"celebrating",line:"Bom dia! O Sol voltou."},true,false);
+    };
+    // Rádio JULIO FM: fones, dança, comentários, descanso e visita ao toca-discos
+    const html=document.documentElement;
+    let moveTimer=0;
+    const moveFor=(cls:string,ms:number)=>{html.classList.remove("radio-nod","radio-groove");html.classList.add(cls);clearTimeout(moveTimer);moveTimer=window.setTimeout(()=>html.classList.remove(cls),ms);};
+    const radio=(e:Event)=>{
+      const d=(e as CustomEvent<{state:string;kind?:string;title:string;artist:string;theme:string}>).detail;
+      if(!d)return;
+      if(d.state==="pause"){html.classList.remove("radio-headphones","radio-nod","radio-groove");visitUntil=0;schedule();return;}
+      const night=d.theme==="night";
+      if(!d.kind){
+        html.classList.add("radio-headphones");
+        react({pose:"shaka",line:night?`Currents Radio no ar! ${d.title} de madrugada é outra coisa.`:`Ascension Radio no ar! Bora subir essa escada com ${d.artist}.`},true,false);
+        moveFor("radio-nod",6000);
+        return;
+      }
+      if(d.kind==="nod")moveFor("radio-nod",7000);
+      if(d.kind==="dance"){moveFor("radio-groove",6500);react({pose:"celebrating",line:"Ninguém tá vendo… né?"},false,false);}
+      if(d.kind==="comment")react(night?{pose:"talking",line:"Esse baixo do Tame Impala é hipnótico, visse?"}:{pose:"pointing",line:"Essa batida combina com as nuvens lá fora."},false,false);
+      if(d.kind==="rest")react({pose:"relaxing",line:"Vou só descansar um pouquinho ouvindo…"},false,false);
+      if(d.kind==="visit"&&live.current.prefs.mode!=="hidden"){
+        visitUntil=performance.now()+8000;schedule();
+        window.setTimeout(()=>react({pose:"pointing",line:"Deixa eu ver esse vinil de perto!"},true,false),500);
+        window.setTimeout(schedule,8200);
+      }
+    };
+    window.addEventListener("portfolio:radio",radio);
+    window.addEventListener("portfolio:currents-stage",stage);document.addEventListener("visibilitychange",refresh);
     return ()=>{
+      window.removeEventListener("portfolio:currents-stage",stage);window.removeEventListener("portfolio:radio",radio);clearTimeout(moveTimer);
       document.removeEventListener("click",navClick);clearTimeout(arrivalTimer.current);
       portrait?.removeEventListener("click",onPortrait);
       signals.forEach(name=>document.removeEventListener(name,signal));
@@ -267,28 +316,28 @@ export default function JulieMascot(){
   },[open]);
   if(prefs.mode==="hidden" && !open && typeof document!=="undefined"){
     const home=document.getElementById("julie");
-    return home?createPortal(<button data-julie className={styles.restore} onClick={()=>save({...prefs,mode:"mini"})}>Mostrar Julie</button>,home):null;
+    return home?createPortal(<button data-julie className={styles.restore} onClick={()=>save({...prefs,mode:"mini"})}>Mostrar Soph</button>,home):null;
   }
   if(!slot)return null;
   const pose=act?.pose||arrival||(theme==="night"&&area==="inicio"?"relaxing":naturalPose(area,period));
   return createPortal(<div ref={sceneRef} key={glitch} className={styles.scene} style={{visibility:visible||open?"visible":"hidden"}} data-julie data-mode={prefs.mode} data-area={area} data-facing={facing} data-tired={slot.hasAttribute("data-julie-sun")||undefined} data-glitch={glitch>0||undefined}>
-    {prefs.mode==="hidden"?<button className={styles.restore} onClick={()=>save({...prefs,mode:"mini"})}>Mostrar Julie</button>:<>
-      <button type="button" className={styles.actor} onClick={click} aria-label="Interagir com Julie">
+    {prefs.mode==="hidden"?<button className={styles.restore} onClick={()=>save({...prefs,mode:"mini"})}>Mostrar Soph</button>:<>
+      <button type="button" className={styles.actor} onClick={click} aria-label="Interagir com Soph">
         <JulieRig pose={pose} moving={visible&&prefs.animation&&!reduced&&!open} speaking={!!act?.line} target={targets[area]||"#inicio .btn-primary"}/>
         <GlitchBurst trigger={glitch}/>
       </button>
       <div className={styles.bubbleSpace}>
         <div className={styles.bubble} data-speaking={!!act?.line} aria-live="polite" aria-atomic="true">
-          {act?.line&&<><b>Julie</b><span>{act.line}</span></>}
+          {act?.line&&<><b>Soph</b><span>{act.line}</span></>}
         </div>
-        <button ref={settings} className={styles.settings} aria-label="Preferências da Julie" onClick={()=>setOpen(true)}><Settings2 size={14}/> Julie</button>
+        <button ref={settings} className={styles.settings} aria-label="Preferências da Soph" onClick={()=>setOpen(true)}><Settings2 size={14}/> Soph</button>
       </div>
     </>}
-    {open&&<dialog ref={dialog} className={styles.dialog} aria-label="Preferências da Julie" onClose={()=>{setOpen(false);settings.current?.focus();}}>
-      <div className={styles.dialogTitle}><strong>Julie</strong><button aria-label="Fechar preferências" onClick={()=>dialog.current?.close()}><X size={18}/></button></div>
+    {open&&<dialog ref={dialog} className={styles.dialog} aria-label="Preferências da Soph" onClose={()=>{setOpen(false);settings.current?.focus();}}>
+      <div className={styles.dialogTitle}><strong>Soph</strong><button aria-label="Fechar preferências" onClick={()=>dialog.current?.close()}><X size={18}/></button></div>
       <label><input type="checkbox" checked={prefs.animation} onChange={e=>save({...prefs,animation:e.target.checked})}/> Animar personagem</label>
       <label><input type="checkbox" checked={prefs.dialogue} onChange={e=>{save({...prefs,dialogue:e.target.checked});if(!e.target.checked)setAct(null);}}/> Falas automáticas</label>
-      <nav className="mb-3 flex flex-wrap gap-3 text-sm underline" aria-label="Atalhos da Julie">
+      <nav className="mb-3 flex flex-wrap gap-3 text-sm underline" aria-label="Atalhos da Soph">
         <a href="#projetos" onClick={()=>dialog.current?.close()}>Projetos</a>
         <a href="#experiencia" onClick={()=>dialog.current?.close()}>Currículo</a>
         <a href={whatsappLink}>WhatsApp</a>
